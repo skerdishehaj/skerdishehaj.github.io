@@ -63,22 +63,25 @@
     var ctx = state.get(b); if (!ctx || ctx.played) return; ctx.played = true;
     var r = b.getBoundingClientRect();
     if (r.bottom < 0) { done(b); return; }          // already scrolled past: no show
+    if (document.hidden) ctx.skip = true;
     current = b; status('writing…');
     b.classList.add('sx-run');
-    var turns = Array.prototype.slice.call(b.querySelectorAll(':scope > .turn'));
-    var promptTurn = turns[0], answers = turns.slice(1), units = [];
-    // hide every unit first (same tick, before any turn becomes visible)
-    answers.forEach(function (t) {
-      var us = []; collect(t, us);
-      us.forEach(function (u) {
-        if (u.kind === 'words') { u.toks = []; wrap(u.el, u.toks); } else u.el.classList.add('sx-row');
-      });
-      units.push({ turn: t, items: us });
-    });
-    var totalWords = 0, totalRows = 0;
-    units.forEach(function (g) { g.items.forEach(function (u) { if (u.kind === 'words') totalWords += u.toks.length; else totalRows++; }); });
-    var wd = Math.min(32, Math.max(4, 1800 / Math.max(totalWords, 1))), rd = Math.min(80, Math.max(25, 800 / Math.max(totalRows, 1)));
+    var turns = [], promptTurn = null, answers = [], units = [];
     try {
+      turns = Array.prototype.slice.call(b.querySelectorAll(':scope > .turn'));
+      promptTurn = turns[0]; answers = turns.slice(1);
+      if (!promptTurn) return;
+      // hide every unit first (same tick, before any turn becomes visible)
+      answers.forEach(function (t) {
+        var us = []; collect(t, us);
+        us.forEach(function (u) {
+          if (u.kind === 'words') { u.toks = []; wrap(u.el, u.toks); } else u.el.classList.add('sx-row');
+        });
+        units.push({ turn: t, items: us });
+      });
+      var totalWords = 0, totalRows = 0;
+      units.forEach(function (g) { g.items.forEach(function (u) { if (u.kind === 'words') totalWords += u.toks.length; else totalRows++; }); });
+      var wd = Math.min(32, Math.max(4, 1800 / Math.max(totalWords, 1))), rd = Math.min(80, Math.max(25, 800 / Math.max(totalRows, 1)));
       promptTurn.classList.add('sx-on');
       await typePrompt(ctx, promptTurn);
       await sleep(ctx, 120);
@@ -94,7 +97,7 @@
         }
       }
     } finally {
-      answers.concat([promptTurn]).forEach(function (t) { t.classList.add('sx-on'); });
+      turns.forEach(function (t) { t.classList.add('sx-on'); });
       done(b); ctx.skip = true; current = null;
     }
   }
@@ -103,6 +106,7 @@
     if (busy || disabled) return;
     var b = queue.shift();
     if (!b) { status('ready'); return; }
+    if (queue.length) state.get(b).skip = true;      // more is waiting: only the last block animates
     busy = true;
     play(b).then(function () { busy = false; pump(); }, function () { busy = false; pump(); });
   }
@@ -134,7 +138,7 @@
       var big = e.intersectionRect.height >= innerHeight * 0.4;
       if (e.intersectionRatio >= 0.25 || big) { io.unobserve(b); enqueue(b); }
     });
-  }, { threshold: [0, 0.25, 0.5] });
+  }, { threshold: Array.from({ length: 21 }, function (_, i) { return i / 20; }) });
 
   blocks.forEach(function (b) { state.set(b, { skip: false, played: false, queued: false }); });
   root.classList.add('stream-ready');
@@ -160,6 +164,7 @@
     else if (current && current.contains(e.target)) { state.get(current).skip = true; }
   }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current) state.get(current).skip = true; });
+  document.addEventListener('focusin', function (e) { if (!(current && current.contains(e.target))) reveal(e.target); });
   addEventListener('hashchange', function () { reveal(location.hash.slice(1)); });
   if (location.hash.length > 1) reveal(location.hash.slice(1));
   addEventListener('beforeprint', finishAll);

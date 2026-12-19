@@ -227,7 +227,7 @@ html:not(.js) .ask-chips{display:none}
 @media(max-width:640px){body{font-size:15.5px}.lede{font-size:16px}}
 
 /* section streaming */
-.stream:not(.stream-ready) .block .turn{opacity:0;animation:unhide 0s 3s forwards}
+.stream:not(.stream-ready) .block .turn{opacity:0;animation:unhide 0s 6s forwards}
 .stream-ready .block:not(.sx-done) .turn{opacity:0}
 .stream-ready .block:not(.sx-done) .turn.sx-on{opacity:1}
 .tok.wait{opacity:0}
