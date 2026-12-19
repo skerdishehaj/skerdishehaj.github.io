@@ -51,3 +51,28 @@ h3{font-size:18px;line-height:1.45;font-weight:550;letter-spacing:-.4px}h3 a:hov
 @media(max-width:600px){.container{width:calc(100% - 40px)}.header{height:80px}.header nav{font-size:11px;gap:23px}.logo{font-size:28px}.hero{padding-block:43px 38px}.intro-top{margin-bottom:23px;gap:8px}.eyebrow{font-size:8px;letter-spacing:1px}.location{font-size:9px}h1{font-size:clamp(29px,7.35vw,43px);letter-spacing:-1.4px;line-height:1.25}.intro{font-size:13px;line-height:1.9;margin-top:20px}.social-links{margin-top:23px;gap:8px}.button{padding:10px 13px;font-size:10px;gap:14px;min-height:41px}.button-dark{gap:8px}.button svg{width:13px;height:13px}.button span{font-size:13px}.toolkit{gap:9px 12px;font-size:10px;margin-top:29px}.toolkit span+span::before{margin-right:12px}.section{padding-block:36px 39px}.section-header{margin-bottom:24px;gap:10px}.section-kicker{font-size:7px;letter-spacing:1px;margin-bottom:10px}h2{font-size:25px;letter-spacing:-.8px}.subtle-link{font-size:9px}.subtle-link span{margin-left:4px}.project{padding:22px 18px;gap:15px}.project-number{width:29px;height:29px;font-size:9px;border-radius:6px}.project-title-row{display:block}.project-title-row h3{font-size:16px;letter-spacing:-.3px;line-height:1.4}.project-arrow{margin-left:4px;font-size:13px}.project-type{display:inline-block;font-size:8px;margin-top:7px;padding:3px 5px}.project p{font-size:11px;line-height:1.9;margin-top:10px}.tags{font-size:8px;gap:7px 10px;margin-top:13px}.code-link{font-size:10px;margin-top:14px}.about{grid-template-columns:1fr;gap:27px}.about-main>p:not(.eyebrow){font-size:12px;line-height:1.95;margin-top:15px}.about-main>.personal-note{font-size:11px!important}.focus{padding:23px;margin-top:0}.focus dl{grid-template-columns:1fr 1fr;gap:22px 17px}.focus h3{font-size:12px;margin-bottom:20px}.focus dt{font-size:8px}.focus dd{font-size:10px}.contact{padding-block:35px 37px;flex-direction:column;align-items:flex-start;gap:26px}.contact h2{font-size:25px}.contact p:not(.eyebrow){font-size:11px;max-width:290px;margin-top:12px}.email{font-size:15px;gap:13px;margin-top:20px;overflow-wrap:anywhere}.contact-socials{flex-direction:row;align-self:start;padding-bottom:0;gap:24px;font-size:11px}.footer{padding-block:21px 25px;font-size:8px;gap:12px}.footer a span{margin-left:4px}}
 @media(max-width:600px){.header nav{gap:15px;font-size:10px}.job-card{padding:22px 19px}.job-heading h3{font-size:17px}.job-company{font-size:12px}.job-status{font-size:8px;padding:5px 7px}.job-summary{font-size:12px;margin-top:18px}.job-details{font-size:11px;line-height:1.9;margin-top:13px}.job-card .tags{margin-top:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* AI credentials */
+.toolkit .toolkit-ai{color:#37604a;font-weight:600}
+.spark{color:#c9783f;margin-right:4px}
+.ai-lede{font-size:13px;line-height:1.9;color:var(--muted);max-width:680px;margin:-8px 0 24px}
+.ai-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:9px;background:#fff;margin-bottom:18px}
+.ai-stats div{padding:18px 22px}.ai-stats div+div{border-left:1px solid var(--line)}
+.ai-stats strong{display:block;font-size:26px;font-weight:600;letter-spacing:-1px;color:var(--ink);line-height:1.1}
+.ai-stats span{display:block;font:9px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#74806a;text-transform:uppercase;letter-spacing:.5px;margin-top:6px}
+.issuers{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.issuer{border:1px solid var(--line);border-radius:9px;background:#fff;overflow:hidden}
+.issuer header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.issuer-anthropic header{background:linear-gradient(90deg,#f6ede4,#fbf7f2);border-bottom-color:#eadccd}
+.issuer-ibm header{background:linear-gradient(90deg,#e7eef7,#f4f7fb);border-bottom-color:#d6e0ec}
+.issuer h3{font-size:16px}.issuer header p{font-size:11px;color:var(--muted);margin-top:2px}
+.issuer-count{font-size:9px;padding:5px 8px;border-radius:4px;background:#fff;color:#5d6b58;border:1px solid var(--line);white-space:nowrap}
+.cred-list{list-style:none;padding:0}
+.cred{padding:17px 22px}.cred+.cred{border-top:1px solid #e9ede5}
+.cred-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cred-name{font-size:13.5px;font-weight:550;letter-spacing:-.2px;line-height:1.45}.cred-name span{font-size:12px;color:#7b8d71;margin-left:4px}.cred-name:hover{color:#43733f;text-decoration:underline;text-underline-offset:3px}
+.cred-level{font-size:9px;color:#6c7b63;background:#f1f5ed;border-radius:4px;padding:4px 7px;white-space:nowrap}
+.cred p{font-size:12px;line-height:1.75;color:var(--muted);margin-top:6px}
+.cred .tags{margin-top:10px}
+.ai-note{font-size:10px;color:#77806e;margin-top:16px}
+@media(max-width:800px){.issuers{grid-template-columns:1fr}}
+@media(max-width:600px){.ai-lede{font-size:12px}.ai-stats div{padding:14px 12px}.ai-stats strong{font-size:21px}.ai-stats span{font-size:7.5px}.issuer header,.cred{padding-inline:18px}.cred-name{font-size:13px}.cred p{font-size:11px}}

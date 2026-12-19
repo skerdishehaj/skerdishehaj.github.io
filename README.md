@@ -7,6 +7,7 @@ A simple, responsive personal portfolio built with HTML and CSS. No dependencies
 - Introduction and core skills
 - Three public projects with GitHub source links
 - Professional background and areas of focus
+- AI credentials (Anthropic Claude Academy and IBM SkillsBuild) with links to each public verification page
 - GitHub, LinkedIn, and email contact links
 
 ## Edit
@@ -24,6 +25,10 @@ python -m http.server 8000
 ```
 
 Open http://localhost:8000.
+
+## Resume
+
+`resume/Skerdian_Shehaj_Resume.pdf` is a one-page A4 resume generated with ReportLab. To rebuild it: `pip install reportlab`, then `python resume/build_cv.py resume/Skerdian_Shehaj_Resume.pdf` (uses DejaVu Sans; adjust the font path in the script on Windows/macOS).
 
 ## Deploy on Vercel
 
