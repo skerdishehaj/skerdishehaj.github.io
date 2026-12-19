@@ -64,8 +64,8 @@ story += section("PROFILE")
 story.append(Paragraph(
     "Java backend developer with <b>3+ years of experience</b> at CData Software building JDBC drivers and API "
     "integrations. Develops SQL interfaces for external data sources, optimizes data processing, and delivers "
-    "maintainable backend features. Certified in AI-assisted development by <b>Anthropic</b> (Claude Code, Claude "
-    "Cowork) and in agentic AI, RAG, and prompt engineering by <b>IBM</b>. Professional Master's in Software "
+    "maintainable backend features. Builds with AI coding agents and LLM workflows; holds AI credentials from <b>Anthropic</b> and "
+    "<b>IBM</b> (agentic AI, RAG, prompt engineering). Professional Master's in Software "
     "Engineering with a GPA of <b>10.0/10</b>.", body))
 
 story += section("PROFESSIONAL EXPERIENCE")
@@ -85,7 +85,7 @@ story += section("TECHNICAL SKILLS")
 for k, v in [
     ("Backend", "Java, Spring / Spring Boot, JDBC, SQL, OOP, design patterns"),
     ("APIs &amp; data", "REST, SOAP, OData, relational databases, CRM integrations"),
-    ("AI &amp; agents", "Claude Code, Claude Cowork, prompt engineering, AI agents, RAG, generative AI"),
+    ("AI &amp; agents", "AI coding agents, LLM tooling, prompt engineering, RAG, automation, generative AI"),
     ("Tools &amp; frontend", "Git, Docker, Jira, JavaScript, React, HTML/CSS"),
     ("Languages", "Albanian (native), English (fluent)"),
 ]:

@@ -48,6 +48,7 @@
     { name: 'experience', desc: 'where he works', run: function () { go('experience'); print('Jumped to experience.'); } },
     { name: 'ai', desc: 'credentials and AI work', run: function () { go('ai'); print('Jumped to AI work. Every badge has a verification link.'); } },
     { name: 'projects', desc: 'selected work', run: function () { go('work'); print('Jumped to selected work.'); } },
+    { name: 'workflow', desc: 'how I work with AI', run: function () { go('workflow'); print('Jumped to how I work with AI.'); } },
     { name: 'about', desc: 'a little context', run: function () { go('about'); print('Jumped to about.'); } },
     { name: 'contact', desc: 'email and links', run: function () { go('contact'); print('Email: ', { href: 'mailto:skerdianshehaj@gmail.com', text: 'skerdianshehaj@gmail.com' }); } },
     { name: 'cv', desc: 'open the résumé (PDF)', run: function () { window.open(CV, '_blank', 'noopener'); print('Opening the résumé (1 page PDF).'); } },
@@ -59,13 +60,18 @@
     { name: 'sudo hire skerdian', desc: '', hidden: true, run: function () { print('[sudo] permission granted. Say hello: ', { href: 'mailto:skerdianshehaj@gmail.com', text: 'skerdianshehaj@gmail.com' }); } }
   ];
   function runCommand(raw) {
-    var q = raw.trim().toLowerCase().replace(/^\//, '');
-    if (!q) return false;
+    var text = raw.trim().replace(/^\//, '');
+    if (!text) return false;
+    var q = text.toLowerCase();
     var c = commands.filter(function (x) { return x.name === q; })[0];
-    if (c) { c.run(); return true; }
-    print('command not found: ' + q.slice(0, 40) + '. Try help.');
+    if (c) { c.run(''); return true; }
+    var sp = text.indexOf(' '), head = (sp < 0 ? text : text.slice(0, sp)).toLowerCase();
+    c = commands.filter(function (x) { return x.takesArg && x.name === head; })[0];
+    if (c) { c.run(sp < 0 ? '' : text.slice(sp + 1).trim()); return true; }
+    print('command not found: ' + q.slice(0, 40) + '. Try help, or ask a question: ask what does he do?');
     return false;
   }
+  window.portfolio = { print: print, go: go, commands: commands, run: runCommand };
 
   /* terminal form */
   var form = $('#term'), tin = $('#term-input');
@@ -101,6 +107,7 @@
   function choose(i) {
     var c = shown[i]; if (!c) return;
     dlg.close();
+    if (c.takesArg) { go('contact'); tin.value = c.name + ' '; tin.focus({ preventScroll: true }); return; }
     c.run();
   }
   function openPalette() {
@@ -131,6 +138,25 @@
     if (pos === seq.length) { pos = 0; root.classList.toggle('debug'); print('Debug view ' + (root.classList.contains('debug') ? 'on' : 'off') + '. This is how the page is structured.'); }
   });
 
+  /* ---------- run-log elapsed time (computed from the real start date) ---------- */
+  var elapsed = $('#elapsed');
+  if (elapsed) {
+    var now = new Date(), months = (now.getFullYear() - 2023) * 12 + now.getMonth() - 3;
+    var yy = Math.floor(months / 12), mm = months % 12, parts = [];
+    if (yy) parts.push(yy + (yy === 1 ? ' year' : ' years'));
+    if (mm) parts.push(mm + (mm === 1 ? ' month' : ' months'));
+    if (parts.length) elapsed.textContent = ' · ' + parts.join(' ');
+  }
+
+  /* ---------- workflow rail: one pulse down the rail when first seen ---------- */
+  var flow = $('.flow');
+  if (flow && 'IntersectionObserver' in window && !reduced) {
+    var fo = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { flow.classList.add('go'); fo.disconnect(); }
+    }, { threshold: 0.35 });
+    fo.observe(flow);
+  }
+
   /* ---------- context meter ---------- */
   var meter = $('.meter'), mLabel = $('#meter-label'), mFill = $('#meter-fill'), ticking = false;
   var totalTokens = Math.round(((document.body.textContent || '').replace(/\s+/g, ' ').length) / 4);
@@ -152,9 +178,9 @@
   /* ---------- attention arcs ---------- */
   var relations = {
     backend: { java: 0.95, spring: 0.8, sql: 0.6, rest: 0.45 },
-    builds: { docker: 0.55, git: 0.5, claude: 0.8, react: 0.3 },
-    ai: { claude: 0.9, agents: 0.85 },
-    agents: { agents: 0.95, claude: 0.7 }
+    builds: { docker: 0.55, git: 0.5, coding: 0.8, react: 0.3 },
+    ai: { coding: 0.9, agents: 0.85 },
+    agents: { agents: 0.95, coding: 0.7 }
   };
   var hero = $('#home'), svg = $('.arcs'), chips = $('.results');
   var NS = 'http://www.w3.org/2000/svg';
@@ -205,7 +231,7 @@
     var full = cmd.textContent, skipped = false, h1 = $('#intro-title');
     var lede = $('.lede'), actions = $('.actions', answerTurns[0]), results = answerTurns[1];
     var count = {
-      resume: '1 page', creds: $$('.cred').length + ' verified', projects: $$('.projects > li').length + ' repositories'
+      resume: '1 page', creds: $$('.cred').length + ' verified', projects: $$('.projects > li').length + ' repositories', experience: '1 role'
     };
     $$('.res').forEach(function (r) { if (count[r.dataset.res]) r.textContent = count[r.dataset.res]; });
 

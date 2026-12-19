@@ -1,6 +1,6 @@
 # Skerdian Shehaj
 
-> Software developer in Tirana, Albania. Backend and data connectivity (Java, SQL, REST/OData APIs) at CData Software since April 2023, building with AI agents and Claude Code.
+> Software developer in Tirana, Albania. Backend and data connectivity (Java, SQL, REST/OData APIs) at CData Software since April 2023, building with AI coding agents and LLM workflows.
 
 ## Contact
 - Email: skerdianshehaj@gmail.com
@@ -20,3 +20,6 @@
 - Anthropic Claude Academy: Claude Code 101, Introduction to Claude Cowork, Claude 101
 - IBM SkillsBuild: Make Agentic AI Work for You, Craft Precise Prompts for AI Models, AI Fundamentals, AI Literacy
 - All IBM badges: https://www.credly.com/users/skerdian-shehaj/badges
+
+## How this site answers questions
+The `ask` command on the page uses local keyword search over the page text. It is not an LLM and makes no network requests.
