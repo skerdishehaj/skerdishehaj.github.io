@@ -1,0 +1,22 @@
+# Skerdian Shehaj
+
+> Software developer in Tirana, Albania. Backend and data connectivity (Java, SQL, REST/OData APIs) at CData Software since April 2023, building with AI agents and Claude Code.
+
+## Contact
+- Email: skerdianshehaj@gmail.com
+- GitHub: https://github.com/skerdishehaj
+- LinkedIn: https://www.linkedin.com/in/skerdianshehaj/
+- Résumé (PDF, 1 page): /resume/Skerdian_Shehaj_Resume.pdf
+
+## Experience
+- Software Developer, CData Software, April 2023 to present: Java-based data drivers, SQL-accessible tables and stored procedures, REST/SOAP/OData integrations (SharePoint, Microsoft Graph, HubSpot).
+
+## Selected work
+- E-commerce microservices (Java, Spring Boot, Spring Cloud, Docker): https://github.com/skerdishehaj/e-commerce-microservice-app
+- The Wild Oasis (React, React Query): https://github.com/skerdishehaj/the-wild-oasis
+- WorldWise (React, Leaflet): https://github.com/skerdishehaj/world-wise
+
+## AI credentials (December 2026, each has a public verification page)
+- Anthropic Claude Academy: Claude Code 101, Introduction to Claude Cowork, Claude 101
+- IBM SkillsBuild: Make Agentic AI Work for You, Craft Precise Prompts for AI Models, AI Fundamentals, AI Literacy
+- All IBM badges: https://www.credly.com/users/skerdian-shehaj/badges

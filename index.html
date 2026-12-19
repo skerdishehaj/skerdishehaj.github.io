@@ -1,81 +1,202 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9f6">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#10131a">
   <meta name="description" content="Skerdian Shehaj — software developer in Tirana, Albania. Java, Spring Boot, SQL, API integrations, and AI-assisted development with Claude Code. Certified by Anthropic and IBM.">
   <meta property="og:title" content="Skerdian Shehaj — Software Developer">
   <meta property="og:description" content="Backend development, useful integrations, and AI-assisted engineering. Explore my work, credentials, and get in touch.">
   <meta property="og:type" content="website">
   <title>Skerdian Shehaj — Software Developer</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var d = document.documentElement, t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      d.dataset.theme = t;
+      d.classList.add('js');
+      var seen; try { seen = sessionStorage.getItem('replayed'); } catch (e) {}
+      if (!seen && (!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('pre');
+    })();
+  </script>
   <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Skerdian Shehaj","jobTitle":"Software Developer","worksFor":{"@type":"Organization","name":"CData Software"},"email":"mailto:skerdianshehaj@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Tirana","addressCountry":"AL"},"sameAs":["https://github.com/skerdishehaj","https://www.linkedin.com/in/skerdianshehaj/"],"knowsAbout":["Java","Spring Boot","SQL","JDBC","REST APIs","OData","React","Docker","Claude Code","AI agents","Prompt engineering"]}
+  </script>
+  <script src="./site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="header container">
-    <a href="#home" class="logo" aria-label="Skerdian Shehaj, home">ss<span>.</span></a>
-    <nav aria-label="Main navigation"><a href="#experience">Experience</a><a href="#ai">AI</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></nav>
+  <header class="header wrap">
+    <a href="#home" class="logo" aria-label="Skerdian Shehaj, home">skerdian<span>.sh</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#experience">Experience</a><a href="#ai">AI</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <button type="button" class="tool-btn" data-open-palette aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K"><kbd>⌘K</kbd></button>
+      <button type="button" class="tool-btn" data-toggle-theme aria-label="Switch between dark and light theme"><span aria-hidden="true">◐</span></button>
+    </nav>
   </header>
 
-  <main id="main" class="container">
+  <main id="main" class="wrap">
     <section class="hero" id="home" aria-labelledby="intro-title">
-      <div class="intro-top"><p class="eyebrow"><span class="dot" aria-hidden="true"></span> SOFTWARE DEVELOPER</p><span class="location">Tirana, Albania</span></div>
-      <h1 id="intro-title">Hi, I’m Skerdian<span>.</span><br><span class="subheading">I build things that connect.</span></h1>
-      <p class="intro">I’m a Software Developer at CData Software, focused on Java, SQL, and API integrations. I enjoy solving practical problems and making complex systems easier to work with, and I’m bringing AI agents and Claude Code into how I build.</p>
-      <div class="social-links" aria-label="Find me online">
-        <a class="button button-dark" href="mailto:skerdianshehaj@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Get in touch <span aria-hidden="true">↗</span></a>
-        <a class="button" href="https://github.com/skerdishehaj" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <a class="button" href="https://www.linkedin.com/in/skerdianshehaj/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="button" href="/resume/Skerdian_Shehaj_Resume.pdf" download="Skerdian_Shehaj_Resume.pdf">Download CV <span aria-hidden="true">↓</span></a>
+      <svg class="arcs" aria-hidden="true" focusable="false"></svg>
+      <div class="turn">
+        <p class="who who-you">you</p>
+        <p class="prompt" id="hero-prompt"><span class="ps" aria-hidden="true">$</span> <span class="cmd">claude "who is skerdian?"</span><span class="caret" aria-hidden="true"></span></p>
       </div>
-      <div class="toolkit" aria-label="Core technologies"><span>Java</span><span>Spring Boot</span><span>SQL</span><span>REST APIs</span><span>React</span><span>Docker</span><span>Git</span><span class="toolkit-ai">Claude Code</span><span class="toolkit-ai">AI agents</span></div>
-    </section>
-
-    <section class="experience section" id="experience" aria-labelledby="experience-title">
-      <div class="section-header"><div><p class="eyebrow section-kicker">PROFESSIONAL EXPERIENCE</p><h2 id="experience-title">Current role</h2></div><a class="subtle-link" href="/resume/Skerdian_Shehaj_Resume.pdf" target="_blank" rel="noopener noreferrer">View résumé (PDF) <span aria-hidden="true">↗</span></a></div>
-      <article class="job-card">
-        <div class="job-heading"><div><h3>Software Developer</h3><p class="job-company">CData Software</p><p class="job-dates"><time datetime="2023-04">April 2023</time> - Present</p></div><span class="job-status"><span class="dot" aria-hidden="true"></span>Current</span></div>
-        <p class="job-summary">I work on the data connectivity layer between applications and external services, using Java and SQL to make API data accessible and useful.</p>
-        <ul class="job-details">
-          <li>Develop features and fixes for Java-based data drivers, including SQL-accessible tables, metadata, and stored procedures.</li>
-          <li>Work with REST, SOAP, and OData APIs, including SharePoint, Microsoft Graph, and HubSpot integrations.</li>
-          <li>Investigate issues involving pagination, filtering, associations, permissions, and insert behavior.</li>
-          <li>Review code changes and resolve bugs to improve driver reliability and keep behavior clear and predictable.</li>
+      <div class="turn replay-step">
+        <p class="who who-tool">tool</p>
+        <ul class="trace" aria-label="Sources used for this answer">
+          <li><span class="verb">Read</span> resume/Skerdian_Shehaj_Resume.pdf <span class="res" data-res="resume">1 page</span></li>
+          <li><span class="verb">Read</span> credentials/ <span class="res" data-res="creds">7 verified</span></li>
+          <li><span class="verb">Read</span> projects/ <span class="res" data-res="projects">3 repositories</span></li>
+          <li><span class="verb">Write</span> answer <span class="sr-only">from the three sources above</span></li>
         </ul>
-        <ul class="tags" aria-label="Technologies used in my current role"><li>Java</li><li>SQL</li><li>JDBC</li><li>REST / OData</li><li>Git</li></ul>
-      </article>
-    </section>
-
-    <section class="ai section" id="ai" aria-labelledby="ai-title">
-      <div class="section-header"><div><p class="eyebrow section-kicker"><span class="spark" aria-hidden="true">✦</span> AI-ASSISTED ENGINEERING</p><h2 id="ai-title">Building with AI</h2></div><a class="subtle-link" href="https://www.credly.com/users/skerdian-shehaj/badges" target="_blank" rel="noopener noreferrer">Verify on Credly <span aria-hidden="true">↗</span></a></div>
-      <p class="ai-lede">I’m adding AI agents to my everyday engineering: using Claude Code to read, change, and test code, and applying prompt design, RAG, and agentic patterns where they make integration work faster and clearer.</p>
-      <div class="ai-stats" aria-label="Credentials at a glance"><div><strong>7</strong><span>AI credentials</span></div><div><strong>2</strong><span>issuers: Anthropic &amp; IBM</span></div><div><strong>2026</strong><span>earned in December</span></div></div>
-      <div class="issuers">
-        <article class="issuer issuer-anthropic"><header><div><h3>Anthropic</h3><p>Claude Academy</p></div><span class="issuer-count">3 badges</span></header><ul class="cred-list"><li class="cred"><div class="cred-top"><a class="cred-name" href="https://academy.claude.com/verify/56e0632fc2006ae30bd4938b3fbb0867" target="_blank" rel="noopener noreferrer">Claude Code 101 <span aria-hidden="true">↗</span></a><span class="cred-level">Course</span></div><p>Working with Claude Code as an agentic coding tool in the terminal and editor.</p><ul class="tags" aria-label="Skills"><li>Claude Code</li><li>Subagents</li><li>Agentic coding</li></ul></li><li class="cred"><div class="cred-top"><a class="cred-name" href="https://academy.claude.com/verify/4c6d77f2b93099da3bba876fbb188e02" target="_blank" rel="noopener noreferrer">Introduction to Claude Cowork <span aria-hidden="true">↗</span></a><span class="cred-level">Course</span></div><p>Handing off multi-step knowledge work to Claude and getting finished output back.</p><ul class="tags" aria-label="Skills"><li>Claude Cowork</li><li>Delegating tasks</li></ul></li><li class="cred"><div class="cred-top"><a class="cred-name" href="https://academy.claude.com/verify/8bcf29391cc84e6e84a196cfc1a98c8f" target="_blank" rel="noopener noreferrer">Claude 101 <span aria-hidden="true">↗</span></a><span class="cred-level">Course</span></div><p>Core Claude workflows: projects, artifacts, and getting reliable results.</p><ul class="tags" aria-label="Skills"><li>Anthropic Claude</li><li>Prompting</li></ul></li></ul></article>
-        <article class="issuer issuer-ibm"><header><div><h3>IBM</h3><p>IBM SkillsBuild</p></div><span class="issuer-count">4 badges</span></header><ul class="cred-list"><li class="cred"><div class="cred-top"><a class="cred-name" href="https://www.credly.com/badges/fb1521d4-08de-4987-9484-b4c916797a31" target="_blank" rel="noopener noreferrer">Make Agentic AI Work for You <span aria-hidden="true">↗</span></a><span class="cred-level">Foundational</span></div><p>AI agents, retrieval-augmented generation, and multi-agent systems applied to real-world use cases.</p><ul class="tags" aria-label="Skills"><li>AI agents</li><li>RAG</li><li>Multi-agent systems</li><li>IBM watsonx</li></ul></li><li class="cred"><div class="cred-top"><a class="cred-name" href="https://www.credly.com/badges/78a2e0e3-2b06-40fc-9963-92f52a0e0acc" target="_blank" rel="noopener noreferrer">Craft Precise Prompts for AI Models <span aria-hidden="true">↗</span></a><span class="cred-level">Intermediate</span></div><p>Prompting techniques for LLMs and reusable prompt templates with variables.</p><ul class="tags" aria-label="Skills"><li>Prompt engineering</li><li>Prompt templates</li><li>LLMs</li></ul></li><li class="cred"><div class="cred-top"><a class="cred-name" href="https://www.credly.com/badges/9784e531-111f-48bc-be42-bb65a302dbcd" target="_blank" rel="noopener noreferrer">AI Fundamentals: Foundations for Understanding AI <span aria-hidden="true">↗</span></a><span class="cred-level">Intermediate</span></div><p>How machine learning, neural networks, and deep learning work, and how to use them responsibly.</p><ul class="tags" aria-label="Skills"><li>Machine learning</li><li>Neural networks</li><li>Deep learning</li><li>AI ethics</li></ul></li><li class="cred"><div class="cred-top"><a class="cred-name" href="https://www.credly.com/badges/34651a34-529c-4300-8e3a-61768ba13ca4" target="_blank" rel="noopener noreferrer">AI Literacy <span aria-hidden="true">↗</span></a><span class="cred-level">Foundational</span></div><p>AI capabilities and limits, ethics, and applying AI to everyday business problems.</p><ul class="tags" aria-label="Skills"><li>Responsible AI</li><li>Generative AI</li><li>Data literacy</li></ul></li></ul></article>
       </div>
-      <p class="ai-note">Every badge links to its public verification page. Issued December 2026.</p>
-    </section>
-
-    <section class="work section" id="work" aria-labelledby="work-title">
-      <div class="section-header"><div><p class="eyebrow section-kicker">A FEW THINGS I’VE BUILT</p><h2 id="work-title">Selected work</h2></div><a class="subtle-link" href="https://github.com/skerdishehaj?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <span aria-hidden="true">↗</span></a></div>
-      <div class="project-list">
-        <article class="project"><div class="project-number" aria-hidden="true">01</div><div class="project-body"><div class="project-title-row"><h3><a href="https://github.com/skerdishehaj/e-commerce-microservice-app" target="_blank" rel="noopener noreferrer">E-commerce microservices <span class="project-arrow" aria-hidden="true">↗</span></a></h3><span class="project-type">Personal project</span></div><p>A Java backend organized around customer, product, order, payment, and notification services, with an API gateway and service discovery.</p><ul class="tags" aria-label="Technologies"><li>Java</li><li>Spring Boot</li><li>Spring Cloud</li><li>Docker</li></ul><a class="code-link" href="https://github.com/skerdishehaj/e-commerce-microservice-app" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span><span class="sr-only"> for E-commerce microservices</span></a></div></article>
-        <article class="project"><div class="project-number" aria-hidden="true">02</div><div class="project-body"><div class="project-title-row"><h3><a href="https://github.com/skerdishehaj/the-wild-oasis" target="_blank" rel="noopener noreferrer">The Wild Oasis <span class="project-arrow" aria-hidden="true">↗</span></a></h3><span class="project-type">Practice project</span></div><p>A hotel management application for working with bookings, cabins, guests, and check-ins, with a dashboard and authenticated access.</p><ul class="tags" aria-label="Technologies"><li>React</li><li>React Query</li><li>Styled Components</li></ul><a class="code-link" href="https://github.com/skerdishehaj/the-wild-oasis" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span><span class="sr-only"> for The Wild Oasis</span></a></div></article>
-        <article class="project"><div class="project-number" aria-hidden="true">03</div><div class="project-body"><div class="project-title-row"><h3><a href="https://github.com/skerdishehaj/world-wise" target="_blank" rel="noopener noreferrer">WorldWise <span class="project-arrow" aria-hidden="true">↗</span></a></h3><span class="project-type">Practice project</span></div><p>A React project exploring interactive maps, client-side routing, and a local data API. An exercise in connecting useful data with a clear interface.</p><ul class="tags" aria-label="Technologies"><li>React</li><li>Leaflet</li><li>React Router</li></ul><a class="code-link" href="https://github.com/skerdishehaj/world-wise" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span><span class="sr-only"> for WorldWise</span></a></div></article>
+      <div class="turn hero-answer">
+        <p class="who who-agent">agent</p>
+        <div>
+          <h1 id="intro-title"><span class="w" tabindex="0" data-k="backend">Backend</span> developer who <span class="w" tabindex="0" data-k="builds">builds</span> with <span class="w" tabindex="0" data-k="ai">AI</span> <span class="w" tabindex="0" data-k="agents">agents</span>, not just next to them.</h1>
+          <p class="sr-only">Hover or focus a highlighted word to see related skills. Backend relates to Java, Spring Boot, SQL and REST. Builds relates to Docker, Git and Claude Code. AI and agents relate to Claude Code and AI agents.</p>
+          <p class="lede">I’m Skerdian, a software developer at CData Software in Tirana, focused on Java, SQL, and API integrations. I like making complex systems easier to work with, and Claude Code is now part of how I build.</p>
+          <p class="actions">
+            <a class="primary" href="mailto:skerdianshehaj@gmail.com">Get in touch</a>
+            <a href="/resume/Skerdian_Shehaj_Resume.pdf" download="Skerdian_Shehaj_Resume.pdf">Download CV</a>
+            <a href="https://github.com/skerdishehaj" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/skerdianshehaj/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </p>
+        </div>
+      </div>
+      <div class="turn hero-answer">
+        <p class="who who-tool">tool</p>
+        <ul class="results" aria-label="Core technologies"><li data-id="java">Java</li><li data-id="spring">Spring Boot</li><li data-id="sql">SQL</li><li data-id="rest">REST APIs</li><li data-id="react">React</li><li data-id="docker">Docker</li><li data-id="git">Git</li><li data-id="claude">Claude Code</li><li data-id="agents">AI agents</li></ul>
       </div>
     </section>
 
-    <section class="about section" id="about" aria-labelledby="about-title">
-      <div class="about-main"><p class="eyebrow section-kicker">A LITTLE CONTEXT</p><h2 id="about-title">About me</h2><p>I’m Skerdian Shehaj, a software developer based in Tirana, Albania. My background is in backend development, data connectivity, and API-driven systems.</p><p>I enjoy working through the details behind integrations and turning a confusing issue into a clear solution. Outside my day-to-day role, I build personal projects to explore backend architecture and React, and I’m learning how AI agents can take on real engineering work.</p><p class="personal-note">Away from the keyboard, I enjoy chess and a good movie.</p></div>
-      <aside class="focus" aria-label="My areas of focus"><h3>What I work with</h3><dl><div><dt>Backend</dt><dd>Java, Spring Boot, OOP</dd></div><div><dt>Data &amp; integrations</dt><dd>SQL, JDBC, REST, OData</dd></div><div><dt>Frontend &amp; tools</dt><dd>React, JavaScript, Docker, Git</dd></div><div><dt>AI &amp; agents</dt><dd>Claude Code, prompt engineering, RAG</dd></div><div><dt>Exploring</dt><dd>Azure &amp; cloud tooling</dd></div></dl></aside>
+    <section class="block" id="experience" aria-labelledby="experience-title">
+      <div class="turn"><p class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> where does he work?</p></div>
+      <div class="turn">
+        <p class="who who-agent">agent</p>
+        <div>
+          <h2 id="experience-title">Software developer at CData Software</h2>
+          <p class="when"><time datetime="2023-04">April 2023</time> to present</p>
+          <p>I work on the data connectivity layer between applications and external services, using Java and SQL to make API data accessible and useful.</p>
+          <ul class="plain">
+            <li>Develop features and fixes for Java-based data drivers, including SQL-accessible tables, metadata, and stored procedures.</li>
+            <li>Work with REST, SOAP, and OData APIs, including SharePoint, Microsoft Graph, and HubSpot integrations.</li>
+            <li>Investigate issues involving pagination, filtering, associations, permissions, and insert behavior.</li>
+            <li>Review code changes and resolve bugs to improve driver reliability and keep behavior clear and predictable.</li>
+          </ul>
+          <p class="skills">Java, SQL, JDBC, REST / OData, Git</p>
+          <p><a href="/resume/Skerdian_Shehaj_Resume.pdf" target="_blank" rel="noopener noreferrer">Read the full résumé (PDF)</a></p>
+        </div>
+      </div>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow section-kicker">LET’S CONNECT</p><h2 id="contact-title">Have something in mind?</h2><p>For a project, an opportunity, or a conversation about software.</p><a class="email" href="mailto:skerdianshehaj@gmail.com">skerdianshehaj@gmail.com <span aria-hidden="true">↗</span></a></div><div class="contact-socials"><a href="https://github.com/skerdishehaj" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/skerdianshehaj/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></section>
+    <section class="block" id="ai" aria-labelledby="ai-title">
+      <div class="turn"><p class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> show me the AI work</p></div>
+      <div class="turn">
+        <p class="who who-agent">agent</p>
+        <div>
+          <h2 id="ai-title">Building with AI</h2>
+          <p>I’m adding AI agents to my everyday engineering: using Claude Code to read, change, and test code, and applying prompt design, RAG, and agentic patterns where they make integration work faster and clearer.</p>
+        </div>
+      </div>
+      <div class="turn">
+        <p class="who who-tool">tool</p>
+        <div>
+          <h3><span class="swatch swatch-anthropic" aria-hidden="true"></span>Anthropic Claude Academy</h3>
+          <ul class="creds" aria-label="Anthropic credentials">
+          <li class="cred"><span class="tick" aria-hidden="true">✓</span><div><a href="https://academy.claude.com/verify/56e0632fc2006ae30bd4938b3fbb0867" target="_blank" rel="noopener noreferrer">Claude Code 101<span class="sr-only"> (verify credential)</span></a> <span class="meta">course</span><p>Working with Claude Code as an agentic coding tool in the terminal and editor.</p><p class="skills">Claude Code, Subagents, Agentic coding</p></div></li>
+          <li class="cred"><span class="tick" aria-hidden="true">✓</span><div><a href="https://academy.claude.com/verify/4c6d77f2b93099da3bba876fbb188e02" target="_blank" rel="noopener noreferrer">Introduction to Claude Cowork<span class="sr-only"> (verify credential)</span></a> <span class="meta">course</span><p>Handing off multi-step knowledge work to Claude and getting finished output back.</p><p class="skills">Claude Cowork, Delegating tasks</p></div></li>
+          <li class="cred"><span class="tick" aria-hidden="true">✓</span><div><a href="https://academy.claude.com/verify/8bcf29391cc84e6e84a196cfc1a98c8f" target="_blank" rel="noopener noreferrer">Claude 101<span class="sr-only"> (verify credential)</span></a> <span class="meta">course</span><p>Core Claude workflows: projects, artifacts, and getting reliable results.</p><p class="skills">Anthropic Claude, Prompting</p></div></li>
+          </ul>
+          <h3><span class="swatch swatch-ibm" aria-hidden="true"></span>IBM SkillsBuild</h3>
+          <ul class="creds" aria-label="IBM credentials">
+          <li class="cred"><span class="tick" aria-hidden="true">✓</span><div><a href="https://www.credly.com/badges/fb1521d4-08de-4987-9484-b4c916797a31" target="_blank" rel="noopener noreferrer">Make Agentic AI Work for You<span class="sr-only"> (verify credential)</span></a> <span class="meta">foundational</span><p>AI agents, retrieval-augmented generation, and multi-agent systems applied to real-world use cases.</p><p class="skills">AI agents, RAG, Multi-agent systems, IBM watsonx</p></div></li>
+          <li class="cred"><span class="tick" aria-hidden="true">✓</span><div><a href="https://www.credly.com/badges/78a2e0e3-2b06-40fc-9963-92f52a0e0acc" target="_blank" rel="noopener noreferrer">Craft Precise Prompts for AI Models<span class="sr-only"> (verify credential)</span></a> <span class="meta">intermediate</span><p>Prompting techniques for LLMs and reusable prompt templates with variables.</p><p class="skills">Prompt engineering, Prompt templates, LLMs</p></div></li>
+          <li class="cred"><span class="tick" aria-hidden="true">✓</span><div><a href="https://www.credly.com/badges/9784e531-111f-48bc-be42-bb65a302dbcd" target="_blank" rel="noopener noreferrer">AI Fundamentals: Foundations for Understanding AI<span class="sr-only"> (verify credential)</span></a> <span class="meta">intermediate</span><p>How machine learning, neural networks, and deep learning work, and how to use them responsibly.</p><p class="skills">Machine learning, Neural networks, Deep learning, AI ethics</p></div></li>
+          <li class="cred"><span class="tick" aria-hidden="true">✓</span><div><a href="https://www.credly.com/badges/34651a34-529c-4300-8e3a-61768ba13ca4" target="_blank" rel="noopener noreferrer">AI Literacy<span class="sr-only"> (verify credential)</span></a> <span class="meta">foundational</span><p>AI capabilities and limits, ethics, and applying AI to everyday business problems.</p><p class="skills">Responsible AI, Generative AI, Data literacy</p></div></li>
+          </ul>
+          <p class="note">7 credentials issued in December 2026. Each links to its public verification page. <a href="https://www.credly.com/users/skerdian-shehaj/badges" target="_blank" rel="noopener noreferrer">All IBM badges on Credly</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="work-title">
+      <div class="turn"><p class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> what has he built?</p></div>
+      <div class="turn">
+        <p class="who who-agent">agent</p>
+        <div>
+          <h2 id="work-title">Selected work</h2>
+          <ul class="projects">
+            <li><h3><a href="https://github.com/skerdishehaj/e-commerce-microservice-app" target="_blank" rel="noopener noreferrer">E-commerce microservices</a></h3><p class="when">Personal project</p><p>A Java backend organized around customer, product, order, payment, and notification services, with an API gateway and service discovery.</p><p class="skills">Java, Spring Boot, Spring Cloud, Docker</p></li>
+            <li><h3><a href="https://github.com/skerdishehaj/the-wild-oasis" target="_blank" rel="noopener noreferrer">The Wild Oasis</a></h3><p class="when">Practice project</p><p>A hotel management application for working with bookings, cabins, guests, and check-ins, with a dashboard and authenticated access.</p><p class="skills">React, React Query, Styled Components</p></li>
+            <li><h3><a href="https://github.com/skerdishehaj/world-wise" target="_blank" rel="noopener noreferrer">WorldWise</a></h3><p class="when">Practice project</p><p>A React project exploring interactive maps, client-side routing, and a local data API. An exercise in connecting useful data with a clear interface.</p><p class="skills">React, Leaflet, React Router</p></li>
+          </ul>
+          <p><a href="https://github.com/skerdishehaj?tab=repositories" target="_blank" rel="noopener noreferrer">Browse all repositories on GitHub</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="about" aria-labelledby="about-title">
+      <div class="turn"><p class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> tell me more about him</p></div>
+      <div class="turn">
+        <p class="who who-agent">agent</p>
+        <div>
+          <h2 id="about-title">About me</h2>
+          <p>I’m Skerdian Shehaj, a software developer based in Tirana, Albania. My background is in backend development, data connectivity, and API-driven systems.</p>
+          <p>I enjoy working through the details behind integrations and turning a confusing issue into a clear solution. Outside my day-to-day role, I build personal projects to explore backend architecture and React, and I’m learning how AI agents can take on real engineering work.</p>
+          <p class="muted">Away from the keyboard, I enjoy chess and a good movie.</p>
+        </div>
+      </div>
+      <div class="turn">
+        <p class="who who-tool">tool</p>
+        <dl class="stack" aria-label="My areas of focus">
+          <div><dt>Backend</dt><dd>Java, Spring Boot, OOP</dd></div>
+          <div><dt>Data and integrations</dt><dd>SQL, JDBC, REST, OData</dd></div>
+          <div><dt>Frontend and tools</dt><dd>React, JavaScript, Docker, Git</dd></div>
+          <div><dt>AI and agents</dt><dd>Claude Code, prompt engineering, RAG</dd></div>
+          <div><dt>Exploring</dt><dd>Azure and cloud tooling</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" id="contact" aria-labelledby="contact-title">
+      <div class="turn"><p class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> how do I reach him?</p></div>
+      <div class="turn">
+        <p class="who who-agent">agent</p>
+        <div>
+          <h2 id="contact-title">Have something in mind?</h2>
+          <p>For a project, an opportunity, or a conversation about software.</p>
+          <p class="email"><a href="mailto:skerdianshehaj@gmail.com">skerdianshehaj@gmail.com</a></p>
+          <p class="actions"><a href="https://github.com/skerdishehaj" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/skerdianshehaj/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="/resume/Skerdian_Shehaj_Resume.pdf" download="Skerdian_Shehaj_Resume.pdf">Download CV</a></p>
+        </div>
+      </div>
+      <div class="turn">
+        <p class="who who-you">you</p>
+        <form class="term" id="term" autocomplete="off">
+          <label for="term-input" class="sr-only">Command line. Type help for commands.</label>
+          <span class="ps" aria-hidden="true">$</span>
+          <input id="term-input" type="text" spellcheck="false" autocapitalize="off" placeholder="type help">
+          <output id="term-out" class="term-out" aria-live="polite"></output>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer container"><span>© 2026 Skerdian Shehaj</span><a href="https://github.com/skerdishehaj/skerdishehaj.github.io" target="_blank" rel="noopener noreferrer">View this site’s source <span aria-hidden="true">↗</span></a></footer>
+  <div class="meter" aria-hidden="true"><span class="meter-label" id="meter-label">context 0%</span><span class="meter-bar"><i id="meter-fill"></i></span></div>
+
+  <footer class="footer wrap"><span>© 2026 Skerdian Shehaj</span><a href="/llms.txt">For agents: /llms.txt</a><a href="https://github.com/skerdishehaj/skerdishehaj.github.io" target="_blank" rel="noopener noreferrer">View this site’s source</a></footer>
+
+  <dialog id="palette" class="palette" aria-label="Command palette">
+    <form method="dialog" class="palette-form">
+      <input id="palette-input" type="text" placeholder="Jump to…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+      <ul id="palette-list" role="listbox" aria-label="Commands"></ul>
+      <p class="palette-hint">↑ ↓ to move, Enter to open, Esc to close</p>
+    </form>
+  </dialog>
 </body>
 </html>
