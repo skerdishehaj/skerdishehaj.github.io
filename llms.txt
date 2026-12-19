@@ -3,10 +3,11 @@
 > Software developer in Tirana, Albania. Backend and data connectivity (Java, SQL, REST/OData APIs) at CData Software since April 2023, building with AI coding agents and LLM workflows.
 
 ## Contact
+- Website: https://www.skerdi.tech
 - Email: skerdianshehaj@gmail.com
 - GitHub: https://github.com/skerdishehaj
 - LinkedIn: https://www.linkedin.com/in/skerdianshehaj/
-- Résumé (PDF, 1 page): https://skerdi.me/resume/Skerdian_Shehaj_Resume.pdf
+- Résumé (PDF, 1 page): https://www.skerdi.tech/resume/Skerdian_Shehaj_Resume.pdf
 
 ## Experience
 - Software Developer, CData Software, April 2023 to present: Java-based data drivers, SQL-accessible tables and stored procedures, REST/SOAP/OData integrations (SharePoint, Microsoft Graph, HubSpot).
