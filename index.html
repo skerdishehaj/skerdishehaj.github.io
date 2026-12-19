@@ -87,7 +87,7 @@
           <h2 id="experience-title">Software developer at CData Software</h2>
           <p class="when"><span class="live" aria-hidden="true"></span><time datetime="2023-04">April 2023</time> to present<span id="elapsed"></span></p>
           <p>I work on the data connectivity layer between applications and external services, using Java and SQL to make API data accessible and useful.</p>
-          <ol class="runlog" aria-label="What I do in this role" data-role>
+          <ol class="runlog" role="list" aria-label="What I do in this role" data-role>
             <li><details><summary><span class="tick" aria-hidden="true">✓</span><span>Develop features and fixes for Java-based data drivers, including SQL-accessible tables, metadata, and stored procedures.</span></summary><p class="call"><code>develop_driver(java, jdbc, sql)</code> <span class="muted">(label for the kind of task)</span></p><p class="skills">Stack: Java, JDBC, SQL, stored procedures, metadata</p></details></li>
             <li><details><summary><span class="tick" aria-hidden="true">✓</span><span>Work with REST, SOAP, and OData APIs, including SharePoint, Microsoft Graph, and HubSpot integrations.</span></summary><p class="call"><code>integrate_api(rest, soap, odata)</code> <span class="muted">(label for the kind of task)</span></p><p class="skills">Stack: SharePoint, Microsoft Graph, HubSpot</p></details></li>
             <li><details><summary><span class="tick" aria-hidden="true">✓</span><span>Investigate issues involving pagination, filtering, associations, permissions, and insert behavior.</span></summary><p class="call"><code>debug_behavior(pagination, filtering, permissions, inserts)</code> <span class="muted">(label for the kind of task)</span></p><p class="skills">Stack: REST / OData, SQL</p></details></li>
@@ -135,8 +135,8 @@
         <p aria-hidden="true" class="who who-agent">agent</p>
         <div>
           <h2 id="workflow-title">How I work with AI</h2>
-          <p>The agent does the typing; I keep the judgment. Five steps, repeated for every task.</p>
-          <ol class="flow">
+          <p>The agent does the typing; I keep the judgment. My usual loop, in five steps.</p>
+          <ol class="flow" role="list">
             <li><h3>Frame the task</h3><p>Write down the goal and constraints before prompting anything.</p><p class="skills">prompt design</p></li>
             <li><h3>Gather context</h3><p>Pull in the relevant code, docs, and API behavior so the model works from facts.</p><p class="skills">retrieval (RAG)</p></li>
             <li><h3>Run the agent</h3><p>An LLM with tools drafts the change in small, checkable steps.</p><p class="skills">LLM + tools</p></li>
@@ -203,7 +203,7 @@
           <label for="term-input" class="sr-only">Command line. Type help for commands, or ask a question about this page.</label>
           <span class="ps" aria-hidden="true">$</span>
           <input id="term-input" type="text" spellcheck="false" autocapitalize="off" placeholder="type help, or ask a question">
-          <div class="ask-chips" aria-label="Example questions"><span class="muted">ask this page:</span><button type="button" data-ask="What does he do at work?">his work</button><button type="button" data-ask="Which AI credentials does he have?">AI credentials</button><button type="button" data-ask="What has he built?">projects</button></div>
+          <div class="ask-chips" role="group" aria-label="Example questions"><span class="muted">ask this page:</span><button type="button" data-ask="What does he do at work?">his work</button><button type="button" data-ask="Which AI credentials does he have?">AI credentials</button><button type="button" data-ask="What has he built?">projects</button></div>
           <output id="term-out" class="term-out" aria-live="polite"></output>
         </form>
       </div>
@@ -213,7 +213,7 @@
   <div class="meter" aria-hidden="true"><span class="meter-label" id="meter-label">context 0%</span><span class="meter-bar"><i id="meter-fill"></i></span></div>
 
   <footer class="footer wrap"><span>© 2026 Skerdian Shehaj</span><a href="/llms.txt">For agents: /llms.txt</a><a href="https://github.com/skerdishehaj/skerdishehaj.github.io" target="_blank" rel="noopener noreferrer">View this site’s source</a>
-    <details class="agent-log"><summary>Agent log</summary><ol>
+    <details class="agent-log"><summary>Agent log</summary><ol role="list">
       <li><time datetime="2026-12-19">2026-12-19</time> Redesigned as an agent session; added local ask, run log, and workflow</li>
       <li><time datetime="2026-12-19">2026-12-19</time> Added AI credentials with public verification links</li>
       <li><time datetime="2026-10-17">2026-10-17</time> Updated résumé and employment dates</li>

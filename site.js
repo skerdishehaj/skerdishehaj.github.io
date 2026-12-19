@@ -65,9 +65,9 @@
     var q = text.toLowerCase();
     var c = commands.filter(function (x) { return x.name === q; })[0];
     if (c) { c.run(''); return true; }
-    var sp = text.indexOf(' '), head = (sp < 0 ? text : text.slice(0, sp)).toLowerCase();
+    var sp = text.search(/\s/), head = (sp < 0 ? text : text.slice(0, sp)).toLowerCase();
     c = commands.filter(function (x) { return x.takesArg && x.name === head; })[0];
-    if (c) { c.run(sp < 0 ? '' : text.slice(sp + 1).trim()); return true; }
+    if (c) { c.run(sp < 0 ? '' : text.slice(sp).trim()); return true; }
     print('command not found: ' + q.slice(0, 40) + '. Try help, or ask a question: ask what does he do?');
     return false;
   }
@@ -107,7 +107,7 @@
   function choose(i) {
     var c = shown[i]; if (!c) return;
     dlg.close();
-    if (c.takesArg) { go('contact'); tin.value = c.name + ' '; tin.focus({ preventScroll: true }); return; }
+    if (c.takesArg && tin) { go('contact'); tin.value = c.name + ' '; tin.focus({ preventScroll: true }); return; }
     c.run();
   }
   function openPalette() {
@@ -127,6 +127,8 @@
   document.addEventListener('keydown', function (e) {
     if ((e.metaKey || e.ctrlKey) && (e.key || '').toLowerCase() === 'k') { e.preventDefault(); openPalette(); }
   });
+
+  addEventListener('beforeprint', function () { $$('details').forEach(function (d) { d.open = true; }); });
 
   /* ---------- konami: debug view ---------- */
   var seq = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'], pos = 0;

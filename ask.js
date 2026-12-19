@@ -29,7 +29,7 @@
   var INTENT = [
     [/\b(work(s|ed)?\s+(at|for)|job|role|employer|company|cdata|career|experience|position|do(es)? .* do)\b|\bat work\b|\bwhat does he do\b/, 'experience'],
     [/\b(credential|certif\w*|course|badge|learn\w*|ibm|anthropic|train\w*)\b/, 'ai'],
-    [/\b(built|build|project|repo|repos|repositor\w*|github|portfolio|made|created)\b/, 'work'],
+    [/\b(built|build|project|repo|repos|repositor\w*|github|made|created)\b/, 'work'],
     [/\b(contact|email|e-mail|hire|hiring|reach|linkedin|message|talk)\b/, 'contact'],
     [/\b(based|live|lives|located|location|tirana|albania|hobb\w*|chess|movie|about|background|who is)\b/, 'about'],
     [/\b(workflow|process|approach|method|how .* (use|work with) ai|ai workflow)\b/, 'workflow'],
@@ -56,7 +56,11 @@
     Array.prototype.forEach.call(sec.querySelectorAll('p, li, .stack > div'), function (el) {
       if (el.closest('.term, .trace, .sr-only, .results, .actions, .prompt')) return;
       if (el.matches('li') && el.querySelector('p, details')) {
-        if (el.querySelector('summary')) add(el.querySelector('summary').textContent);
+        var sm = el.querySelector('summary');
+        if (sm) {
+          var lead = sm.querySelector('span:last-child'), sk = el.querySelector('.skills');
+          add((lead ? lead.textContent : sm.textContent) + (sk ? ' (' + sk.textContent + ')' : ''));
+        }
         else add(el.innerText || el.textContent);
         return;
       }
@@ -76,7 +80,7 @@
       qs.forEach(function (w) {
         if (p.set.has(w)) s += Math.log(1 + passages.length / (df[w] || 1)) + (p.head.has(w) ? 0.6 : 0);
       });
-      if (s > 0 || boost[p.id]) s += boost[p.id] || 0;
+      if (s > 0) s += boost[p.id] || 0; else if (boost[p.id]) s = 1.3;
       return { p: p, s: s };
     }).filter(function (r) { return r.s >= 1.2; })
       .sort(function (a, b) { return b.s - a.s; });
@@ -84,7 +88,7 @@
 
   function clip(t) { return t.length > 230 ? t.slice(0, 227).replace(/\s+\S*$/, '') + '…' : t; }
 
-  P.commands.unshift({
+  P.commands.splice(Math.max(0, P.commands.map(function (c) { return c.name; }).indexOf('help')), 0, {
     name: 'ask', desc: 'ask a question about this page', takesArg: true,
     run: function (q) {
       if (!q) { P.print('Ask in plain words, e.g. ask what does he do at work? (local search over this page, no model)'); return; }
