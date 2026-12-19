@@ -53,9 +53,10 @@
     var full = textNode.textContent.trim(), cmd = document.createElement('span'), caret = document.createElement('span');
     cmd.className = 'cmd'; caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true');
     p.replaceChild(cmd, textNode); p.insertBefore(document.createTextNode(' '), cmd); p.appendChild(caret);
+    cmd.textContent = full; p.style.minHeight = p.offsetHeight + 'px'; cmd.textContent = '';   // reserve the final height so wrapping text does not shift the page
     return (async function () {
       for (var i = 0; i < full.length && !ctx.skip; i++) { cmd.textContent = full.slice(0, i + 1); await sleep(ctx, 22); }
-      cmd.textContent = full; caret.remove();
+      cmd.textContent = full; caret.remove(); p.style.minHeight = '';
     })();
   }
 

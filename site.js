@@ -79,6 +79,7 @@
     return false;
   }
   function setStatus(s) {
+    if (s === 'ready' && replaying) return;            // the hero replay is still writing
     var t = $('#agent-status'), box = $('.status');
     if (t) t.textContent = s;
     if (box) box.classList.toggle('busy', s !== 'ready');

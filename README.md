@@ -42,3 +42,6 @@ Descriptions reflect the public repository code and documentation. The Wild Oasi
 
 ## Design notes
 The page is styled as an AI-agent session. Everything is plain HTML first; `site.js` adds a scripted hero replay (not a live model), hover/tap attention arcs on headline words, a scroll "context" meter, a command line and Ctrl/Cmd-K palette, and a hidden debug view. `llms.txt` and JSON-LD describe the same facts for agents. Fonts (Instrument Serif, Geist Mono) are self-hosted in `fonts/` under the SIL OFL. No build step and no third-party requests.
+
+## Hosting and security
+The site is served from `www.skerdi.tech` (Vercel, see `vercel.json`). `vercel.json` sets a strict Content-Security-Policy and other security headers. The CSP allows the one inline theme script in `index.html` by its SHA-256 hash, so if that script is edited, recompute the hash and update `vercel.json`. `robots.txt`, `sitemap.xml`, `llms.txt`, `og.png` and a custom `404.html` live at the root.
