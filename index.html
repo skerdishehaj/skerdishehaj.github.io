@@ -18,11 +18,13 @@
       if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       d.dataset.theme = t;
       d.classList.add('js');
+      var mo; try { mo = localStorage.getItem('motion'); } catch (e) {}
+      if (mo !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('stream');
       var seen; try { seen = sessionStorage.getItem('replayed'); } catch (e) {}
       if (!seen && (!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('pre');
     })();
   </script>
-  <link rel="preload" href="./fonts/InstrumentSerif-Regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/GeistMono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script type="application/ld+json">
@@ -30,11 +32,12 @@
   </script>
   <script src="./site.js" defer></script>
   <script src="./ask.js" defer></script>
+  <script src="./stream.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="header wrap">
-    <a href="#home" class="logo" aria-label="Skerdian Shehaj, home">skerdian<span>.sh</span></a>
+    <div class="brand"><a href="#home" class="logo" aria-label="Skerdian Shehaj, home">skerdian<span>.sh</span></a><span class="status" aria-hidden="true"><i></i><span id="agent-status">ready</span></span></div>
     <nav aria-label="Main navigation">
       <a href="#experience">Experience</a><a href="#ai">AI</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
       <button type="button" class="tool-btn" data-open-palette aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K"><kbd>⌘K</kbd></button>

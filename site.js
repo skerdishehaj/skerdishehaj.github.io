@@ -35,6 +35,7 @@
   }
   function go(id) {
     var el = document.getElementById(id);
+    if (window.portfolio && window.portfolio.stream) window.portfolio.stream.reveal(id);
     if (el) {
       el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
       var head = el.querySelector('h1,h2');
@@ -55,6 +56,12 @@
     { name: 'theme', desc: 'switch dark and light', run: function () { print('Theme: ' + toggleTheme() + '.'); } },
     { name: 'llms', desc: 'machine-readable summary', run: function () { window.open('/llms.txt', '_blank', 'noopener'); print('Opening /llms.txt, the same facts in plain text for agents.'); } },
     { name: 'whoami', desc: 'one-line answer', run: function () { print('Skerdian Shehaj. Software developer in Tirana. Java, SQL, API integrations, and AI agents.'); } },
+    { name: 'motion', desc: 'turn typing animations on or off', run: function () {
+        var off = false; try { off = localStorage.getItem('motion') === 'off'; } catch (e) {}
+        try { off ? localStorage.removeItem('motion') : localStorage.setItem('motion', 'off'); } catch (e) {}
+        if (off) print('Motion on. It applies the next time the page loads.');
+        else { if (window.portfolio.stream) window.portfolio.stream.disable(); print('Motion off. Sections now show instantly, and it is remembered.'); }
+      } },
     { name: 'help', desc: 'list commands', run: function () { print('Commands: ' + commands.filter(function (c) { return !c.hidden; }).map(function (c) { return c.name; }).join(', ') + ', clear. Try one.'); } },
     { name: 'clear', desc: 'clear the output', hidden: true, run: function () { print(''); } },
     { name: 'sudo hire skerdian', desc: '', hidden: true, run: function () { print('[sudo] permission granted. Say hello: ', { href: 'mailto:skerdianshehaj@gmail.com', text: 'skerdianshehaj@gmail.com' }); } }
@@ -71,7 +78,14 @@
     print('command not found: ' + q.slice(0, 40) + '. Try help, or ask a question: ask what does he do?');
     return false;
   }
-  window.portfolio = { print: print, go: go, commands: commands, run: runCommand };
+  function setStatus(s) {
+    var t = $('#agent-status'), box = $('.status');
+    if (t) t.textContent = s;
+    if (box) box.classList.toggle('busy', s !== 'ready');
+  }
+  window.portfolio = window.portfolio || {};
+  window.portfolio.print = print; window.portfolio.go = go; window.portfolio.commands = commands;
+  window.portfolio.run = runCommand; window.portfolio.setStatus = setStatus;
 
   /* terminal form */
   var form = $('#term'), tin = $('#term-input');
@@ -253,7 +267,7 @@
       });
     })(h1);
 
-    replaying = true;
+    replaying = true; setStatus('writing…');
     hero.classList.add('replaying');
     cmd.textContent = '';
     trace.classList.add('pending');
@@ -272,7 +286,7 @@
       cmd.textContent = full;
       [trace].concat(lines, answerTurns, [lede, actions]).forEach(function (el) { el.classList.remove('pending'); });
       toks.forEach(function (t) { t.classList.remove('wait'); });
-      hero.classList.remove('replaying');
+      hero.classList.remove('replaying'); setStatus('ready');
       if (caret) caret.classList.add('off');
       $$('.res.pending, .thinking').forEach(function (el) { el.classList.remove('pending', 'thinking'); });
       skipBtn.remove();
