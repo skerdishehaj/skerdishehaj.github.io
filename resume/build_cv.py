@@ -8,17 +8,19 @@ from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, Tab
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
-F = "/usr/share/fonts/truetype/dejavu/"
-pdfmetrics.registerFont(TTFont("DV", F + "DejaVuSans.ttf"))
-pdfmetrics.registerFont(TTFont("DVB", F + "DejaVuSans-Bold.ttf"))
+import os
+# Static instances cut from the site's variable Geist (fonts/*.woff2); dir passed as argv[2] or $CV_FONTS
+F = (sys.argv[2] if len(sys.argv) > 2 else os.environ.get("CV_FONTS", "fonts")).rstrip("/") + "/"
+pdfmetrics.registerFont(TTFont("DV", F + "Geist-Regular.ttf"))
+pdfmetrics.registerFont(TTFont("DVB", F + "Geist-SemiBold.ttf"))
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
 registerFontFamily("DV", normal="DV", bold="DVB", italic="DV", boldItalic="DVB")
 
-INK = HexColor("#202923"); GREEN = HexColor("#37604a"); MUTED = HexColor("#647066"); LINE = HexColor("#cfd8c9")
-G = "#37604a"
+INK = HexColor("#10131a"); GREEN = HexColor("#5a46dc"); MUTED = HexColor("#5a6275"); LINE = HexColor("#d5d9e4")
+G = "#5a46dc"
 
 def S(name, **kw):
-    base = dict(fontName="DV", fontSize=9.2, leading=13, textColor=INK)
+    base = dict(fontName="DV", fontSize=9.2, leading=12.6, textColor=INK)
     base.update(kw)
     return ParagraphStyle(name, **base)
 
@@ -39,7 +41,7 @@ def link(url, text):
     return f'<a href="{url}" color="{G}">{text}</a>'
 
 def section(title):
-    return [Spacer(1, 7), Paragraph(title, h), Spacer(1, 2),
+    return [Spacer(1, 5), Paragraph(title, h), Spacer(1, 2),
             HRFlowable(width="100%", thickness=0.6, color=LINE, spaceAfter=6)]
 
 def row(left, right):
@@ -111,10 +113,14 @@ story += section("SELECTED PROJECTS")
 story.append(Paragraph("E-commerce Microservices | Java, Spring Boot, Spring Cloud, Docker", item))
 story.append(Paragraph("Microservices for customer, product, order, payment, and notification domains, with an API gateway and service discovery. "
                        + link("https://github.com/skerdishehaj/e-commerce-microservice-app", "View source"), body))
-story.append(Spacer(1, 5))
+story.append(Spacer(1, 4))
 story.append(Paragraph("The Wild Oasis | React, React Query | Practice project", item))
 story.append(Paragraph("React practice app for hotel bookings, cabin management, guest check-in, and dashboards. "
                        + link("https://github.com/skerdishehaj/the-wild-oasis", "View source"), body))
+story.append(Spacer(1, 4))
+story.append(Paragraph("WorldWise | React, Leaflet, React Router | Practice project", item))
+story.append(Paragraph("React app with interactive maps, client-side routing, and a local data API. "
+                       + link("https://github.com/skerdishehaj/world-wise", "View source"), body))
 
 story += section("EDUCATION")
 story.append(row("Professional Master's in Software Engineering", "Oct 2023 - Jul 2024"))
@@ -124,7 +130,7 @@ story.append(Spacer(1, 5))
 story.append(row("Bachelor's in Computer Engineering", "Oct 2020 - Jul 2023"))
 story.append(Paragraph("Faculty of Information Technology, Polytechnic University of Tirana | <b>GPA: 9.7/10</b>", sub))
 
-doc = SimpleDocTemplate(sys.argv[1], pagesize=A4, leftMargin=52, rightMargin=52, topMargin=40, bottomMargin=30,
+doc = SimpleDocTemplate(sys.argv[1], pagesize=A4, leftMargin=52, rightMargin=52, topMargin=34, bottomMargin=26,
                         title="Skerdian Shehaj - Java Backend Developer",
                         subject="Professional resume - Java, SQL, JDBC, API integration and AI-assisted development",
                         author="Skerdian Shehaj")
