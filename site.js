@@ -155,6 +155,10 @@
     if (pos === seq.length) { pos = 0; root.classList.toggle('debug'); print('Debug view ' + (root.classList.contains('debug') ? 'on' : 'off') + '. This is how the page is structured.'); }
   });
 
+  /* ---------- footer year (the HTML keeps a static fallback) ---------- */
+  var yearEl = $('#year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
   /* ---------- run-log elapsed time (computed from the real start date) ---------- */
   var elapsed = $('#elapsed');
   if (elapsed) {
