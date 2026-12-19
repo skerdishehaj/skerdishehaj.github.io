@@ -6,7 +6,7 @@
 - Email: skerdianshehaj@gmail.com
 - GitHub: https://github.com/skerdishehaj
 - LinkedIn: https://www.linkedin.com/in/skerdianshehaj/
-- Résumé (PDF, 1 page): /resume/Skerdian_Shehaj_Resume.pdf
+- Résumé (PDF, 1 page): https://skerdi.me/resume/Skerdian_Shehaj_Resume.pdf
 
 ## Experience
 - Software Developer, CData Software, April 2023 to present: Java-based data drivers, SQL-accessible tables and stored procedures, REST/SOAP/OData integrations (SharePoint, Microsoft Graph, HubSpot).

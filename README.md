@@ -39,3 +39,6 @@ The existing `CNAME` file is preserved for the repository's separate GitHub Page
 ## Project descriptions
 
 Descriptions reflect the public repository code and documentation. The Wild Oasis and WorldWise are labeled as practice projects. No client results or production metrics are claimed.
+
+## Design notes
+The page is styled as an AI-agent session. Everything is plain HTML first; `site.js` adds a scripted hero replay (not a live model), hover/tap attention arcs on headline words, a scroll "context" meter, a command line and Ctrl/Cmd-K palette, and a hidden debug view. `llms.txt` and JSON-LD describe the same facts for agents. Fonts (Instrument Serif, Geist Mono) are self-hosted in `fonts/` under the SIL OFL. No build step and no third-party requests.

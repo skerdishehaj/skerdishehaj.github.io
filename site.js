@@ -35,7 +35,11 @@
   }
   function go(id) {
     var el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    if (el) {
+      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      var head = el.querySelector('h1,h2');
+      if (head) { head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true }); }
+    }
     return el;
   }
 
@@ -68,7 +72,7 @@
   if (form && tin) {
     form.addEventListener('submit', function (e) { e.preventDefault(); runCommand(tin.value); tin.value = ''; });
     var hints = ['type help', 'try: cv', 'try: whoami', 'try: sudo hire skerdian', 'try: theme'], hi = 0;
-    setInterval(function () {
+    if (!reduced) setInterval(function () {
       if (document.hidden || document.activeElement === tin || tin.value) return;
       hi = (hi + 1) % hints.length; tin.placeholder = hints[hi];
     }, 3500);
@@ -91,12 +95,12 @@
       li.addEventListener('click', function () { choose(i); });
       plist.appendChild(li);
     });
+    var cnt = $('#palette-count'); if (cnt) cnt.textContent = shown.length + (shown.length === 1 ? ' command' : ' commands');
     if (shown[sel]) pin.setAttribute('aria-activedescendant', 'pal-' + sel); else pin.removeAttribute('aria-activedescendant');
   }
   function choose(i) {
     var c = shown[i]; if (!c) return;
     dlg.close();
-    if (c.name === 'theme' || c.name === 'cv' || c.name === 'llms') { c.run(); return; }
     c.run();
   }
   function openPalette() {
@@ -114,20 +118,22 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   }
   document.addEventListener('keydown', function (e) {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); }
+    if ((e.metaKey || e.ctrlKey) && (e.key || '').toLowerCase() === 'k') { e.preventDefault(); openPalette(); }
   });
 
   /* ---------- konami: debug view ---------- */
   var seq = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'], pos = 0;
   document.addEventListener('keydown', function (e) {
     if (/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) { pos = 0; return; }
-    pos = e.key === seq[pos] ? pos + 1 : (e.key === seq[0] ? 1 : 0);
+    var key = e.key && e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (e.repeat) return;
+    pos = key === seq[pos] ? pos + 1 : (key === seq[0] ? 1 : 0);
     if (pos === seq.length) { pos = 0; root.classList.toggle('debug'); print('Debug view ' + (root.classList.contains('debug') ? 'on' : 'off') + '. This is how the page is structured.'); }
   });
 
   /* ---------- context meter ---------- */
   var meter = $('.meter'), mLabel = $('#meter-label'), mFill = $('#meter-fill'), ticking = false;
-  var totalTokens = Math.round(((document.body.innerText || '').length) / 4);
+  var totalTokens = Math.round(((document.body.textContent || '').replace(/\s+/g, ' ').length) / 4);
   function updateMeter() {
     ticking = false;
     var max = document.documentElement.scrollHeight - innerHeight;
@@ -180,12 +186,16 @@
   }
   $$('.w').forEach(function (w) {
     w.addEventListener('mouseenter', function () { showArcs(w); });
-    w.addEventListener('focus', function () { showArcs(w); });
-    w.addEventListener('mouseleave', clearArcs);
-    w.addEventListener('blur', clearArcs);
-    w.addEventListener('click', function () { w.classList.contains('on') ? clearArcs() : showArcs(w); });
+    w.addEventListener('mouseleave', function () { if (!w.dataset.pin) clearArcs(); });
+    w.addEventListener('click', function () {
+      if (w.dataset.pin) { delete w.dataset.pin; clearArcs(); return; }
+      $$('.w').forEach(function (o) { delete o.dataset.pin; });
+      showArcs(w); w.dataset.pin = '1';
+    });
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clearArcs(); });
+  function clearAll() { $$('.w').forEach(function (o) { delete o.dataset.pin; }); clearArcs(); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clearAll(); });
+  addEventListener('resize', clearAll);
 
   /* ---------- session replay (scripted, played once per visit) ---------- */
   var replaying = false;
@@ -226,7 +236,7 @@
 
     var skipBtn = document.createElement('button');
     skipBtn.type = 'button'; skipBtn.className = 'skip-replay'; skipBtn.textContent = 'skip replay';
-    hero.appendChild(skipBtn);
+    hero.insertBefore(skipBtn, hero.firstChild);
 
     function sleep(ms) { return new Promise(function (r) { if (skipped) r(); else setTimeout(r, ms); }); }
     function finish() {
@@ -236,10 +246,11 @@
       toks.forEach(function (t) { t.classList.remove('wait'); });
       hero.classList.remove('replaying');
       if (caret) caret.classList.add('off');
+      $$('.res.pending, .thinking').forEach(function (el) { el.classList.remove('pending', 'thinking'); });
       skipBtn.remove();
       removeEventListener('keydown', onKey);
     }
-    function onKey(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(); }
+    function onKey(e) { if (e.key === 'Escape') finish(); }
     skipBtn.addEventListener('click', finish);
     addEventListener('keydown', onKey);
     addEventListener('wheel', finish, { once: true, passive: true });
@@ -247,7 +258,7 @@
 
     (async function () {
       await sleep(350);
-      for (var i = 0; i < full.length && !skipped; i++) { cmd.textContent = full.slice(0, i + 1); await sleep(38); }
+      for (var i = 0; i < full.length && !skipped; i++) { cmd.textContent = full.slice(0, i + 1); await sleep(26); }
       await sleep(350);
       trace.classList.remove('pending');
       for (var j = 0; j < lines.length && !skipped; j++) {
@@ -260,7 +271,7 @@
         lines[j].classList.remove('thinking');
       }
       answerTurns[0].classList.remove('pending');
-      for (var k = 0; k < toks.length && !skipped; k++) { toks[k].classList.remove('wait'); await sleep(55); }
+      for (var k = 0; k < toks.length && !skipped; k++) { toks[k].classList.remove('wait'); await sleep(40); }
       await sleep(180); lede.classList.remove('pending');
       await sleep(260); actions.classList.remove('pending');
       await sleep(260); answerTurns[1].classList.remove('pending');

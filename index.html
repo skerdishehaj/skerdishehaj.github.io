@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#10131a">
-  <meta name="description" content="Skerdian Shehaj — software developer in Tirana, Albania. Java, Spring Boot, SQL, API integrations, and AI-assisted development with Claude Code. Certified by Anthropic and IBM.">
+  <meta name="description" content="Skerdian Shehaj — software developer in Tirana, Albania. Java, Spring Boot, SQL, API integrations, and AI-assisted development with Claude Code. Course credentials from Anthropic and IBM.">
   <meta property="og:title" content="Skerdian Shehaj — Software Developer">
   <meta property="og:description" content="Backend development, useful integrations, and AI-assisted engineering. Explore my work, credentials, and get in touch.">
   <meta property="og:type" content="website">
@@ -22,6 +22,8 @@
       if (!seen && (!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('pre');
     })();
   </script>
+  <link rel="preload" href="./fonts/InstrumentSerif-Regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/GeistMono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Skerdian Shehaj","jobTitle":"Software Developer","worksFor":{"@type":"Organization","name":"CData Software"},"email":"mailto:skerdianshehaj@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Tirana","addressCountry":"AL"},"sameAs":["https://github.com/skerdishehaj","https://www.linkedin.com/in/skerdianshehaj/"],"knowsAbout":["Java","Spring Boot","SQL","JDBC","REST APIs","OData","React","Docker","Claude Code","AI agents","Prompt engineering"]}
@@ -43,11 +45,11 @@
     <section class="hero" id="home" aria-labelledby="intro-title">
       <svg class="arcs" aria-hidden="true" focusable="false"></svg>
       <div class="turn">
-        <p class="who who-you">you</p>
+        <p aria-hidden="true" class="who who-you">you</p>
         <p class="prompt" id="hero-prompt"><span class="ps" aria-hidden="true">$</span> <span class="cmd">claude "who is skerdian?"</span><span class="caret" aria-hidden="true"></span></p>
       </div>
       <div class="turn replay-step">
-        <p class="who who-tool">tool</p>
+        <p aria-hidden="true" class="who who-tool">tool</p>
         <ul class="trace" aria-label="Sources used for this answer">
           <li><span class="verb">Read</span> resume/Skerdian_Shehaj_Resume.pdf <span class="res" data-res="resume">1 page</span></li>
           <li><span class="verb">Read</span> credentials/ <span class="res" data-res="creds">7 verified</span></li>
@@ -56,10 +58,10 @@
         </ul>
       </div>
       <div class="turn hero-answer">
-        <p class="who who-agent">agent</p>
+        <p aria-hidden="true" class="who who-agent">agent</p>
         <div>
-          <h1 id="intro-title"><span class="w" tabindex="0" data-k="backend">Backend</span> developer who <span class="w" tabindex="0" data-k="builds">builds</span> with <span class="w" tabindex="0" data-k="ai">AI</span> <span class="w" tabindex="0" data-k="agents">agents</span>, not just next to them.</h1>
-          <p class="sr-only">Hover or focus a highlighted word to see related skills. Backend relates to Java, Spring Boot, SQL and REST. Builds relates to Docker, Git and Claude Code. AI and agents relate to Claude Code and AI agents.</p>
+          <h1 id="intro-title"><span class="w" data-k="backend">Backend</span> developer who <span class="w" data-k="builds">builds</span> with <span class="w" data-k="ai">AI</span> <span class="w" data-k="agents">agents</span>, not just next to them.</h1>
+          <p class="sr-only">Hover or tap a dashed word in the headline to see related skills. Backend relates to Java, Spring Boot, SQL and REST. Builds relates to Docker, Git and Claude Code. AI and agents relate to Claude Code and AI agents.</p>
           <p class="lede">I’m Skerdian, a software developer at CData Software in Tirana, focused on Java, SQL, and API integrations. I like making complex systems easier to work with, and Claude Code is now part of how I build.</p>
           <p class="actions">
             <a class="primary" href="mailto:skerdianshehaj@gmail.com">Get in touch</a>
@@ -70,15 +72,15 @@
         </div>
       </div>
       <div class="turn hero-answer">
-        <p class="who who-tool">tool</p>
+        <p aria-hidden="true" class="who who-tool">tool</p>
         <ul class="results" aria-label="Core technologies"><li data-id="java">Java</li><li data-id="spring">Spring Boot</li><li data-id="sql">SQL</li><li data-id="rest">REST APIs</li><li data-id="react">React</li><li data-id="docker">Docker</li><li data-id="git">Git</li><li data-id="claude">Claude Code</li><li data-id="agents">AI agents</li></ul>
       </div>
     </section>
 
     <section class="block" id="experience" aria-labelledby="experience-title">
-      <div class="turn"><p class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> where does he work?</p></div>
+      <div class="turn"><p aria-hidden="true" class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> where does he work?</p></div>
       <div class="turn">
-        <p class="who who-agent">agent</p>
+        <p aria-hidden="true" class="who who-agent">agent</p>
         <div>
           <h2 id="experience-title">Software developer at CData Software</h2>
           <p class="when"><time datetime="2023-04">April 2023</time> to present</p>
@@ -96,16 +98,16 @@
     </section>
 
     <section class="block" id="ai" aria-labelledby="ai-title">
-      <div class="turn"><p class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> show me the AI work</p></div>
+      <div class="turn"><p aria-hidden="true" class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> show me the AI work</p></div>
       <div class="turn">
-        <p class="who who-agent">agent</p>
+        <p aria-hidden="true" class="who who-agent">agent</p>
         <div>
           <h2 id="ai-title">Building with AI</h2>
           <p>I’m adding AI agents to my everyday engineering: using Claude Code to read, change, and test code, and applying prompt design, RAG, and agentic patterns where they make integration work faster and clearer.</p>
         </div>
       </div>
       <div class="turn">
-        <p class="who who-tool">tool</p>
+        <p aria-hidden="true" class="who who-tool">tool</p>
         <div>
           <h3><span class="swatch swatch-anthropic" aria-hidden="true"></span>Anthropic Claude Academy</h3>
           <ul class="creds" aria-label="Anthropic credentials">
@@ -126,9 +128,9 @@
     </section>
 
     <section class="block" id="work" aria-labelledby="work-title">
-      <div class="turn"><p class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> what has he built?</p></div>
+      <div class="turn"><p aria-hidden="true" class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> what has he built?</p></div>
       <div class="turn">
-        <p class="who who-agent">agent</p>
+        <p aria-hidden="true" class="who who-agent">agent</p>
         <div>
           <h2 id="work-title">Selected work</h2>
           <ul class="projects">
@@ -142,9 +144,9 @@
     </section>
 
     <section class="block" id="about" aria-labelledby="about-title">
-      <div class="turn"><p class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> tell me more about him</p></div>
+      <div class="turn"><p aria-hidden="true" class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> tell me more about him</p></div>
       <div class="turn">
-        <p class="who who-agent">agent</p>
+        <p aria-hidden="true" class="who who-agent">agent</p>
         <div>
           <h2 id="about-title">About me</h2>
           <p>I’m Skerdian Shehaj, a software developer based in Tirana, Albania. My background is in backend development, data connectivity, and API-driven systems.</p>
@@ -153,7 +155,7 @@
         </div>
       </div>
       <div class="turn">
-        <p class="who who-tool">tool</p>
+        <p aria-hidden="true" class="who who-tool">tool</p>
         <dl class="stack" aria-label="My areas of focus">
           <div><dt>Backend</dt><dd>Java, Spring Boot, OOP</dd></div>
           <div><dt>Data and integrations</dt><dd>SQL, JDBC, REST, OData</dd></div>
@@ -165,9 +167,9 @@
     </section>
 
     <section class="block" id="contact" aria-labelledby="contact-title">
-      <div class="turn"><p class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> how do I reach him?</p></div>
+      <div class="turn"><p aria-hidden="true" class="who who-you">you</p><p class="prompt"><span class="ps" aria-hidden="true">$</span> how do I reach him?</p></div>
       <div class="turn">
-        <p class="who who-agent">agent</p>
+        <p aria-hidden="true" class="who who-agent">agent</p>
         <div>
           <h2 id="contact-title">Have something in mind?</h2>
           <p>For a project, an opportunity, or a conversation about software.</p>
@@ -176,7 +178,7 @@
         </div>
       </div>
       <div class="turn">
-        <p class="who who-you">you</p>
+        <p aria-hidden="true" class="who who-you">you</p>
         <form class="term" id="term" autocomplete="off">
           <label for="term-input" class="sr-only">Command line. Type help for commands.</label>
           <span class="ps" aria-hidden="true">$</span>
@@ -193,9 +195,10 @@
 
   <dialog id="palette" class="palette" aria-label="Command palette">
     <form method="dialog" class="palette-form">
-      <input id="palette-input" type="text" placeholder="Jump to…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+      <input id="palette-input" type="text" placeholder="Jump to…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-describedby="palette-hint">
+      <span id="palette-count" class="sr-only" role="status"></span>
       <ul id="palette-list" role="listbox" aria-label="Commands"></ul>
-      <p class="palette-hint">↑ ↓ to move, Enter to open, Esc to close</p>
+      <p class="palette-hint" id="palette-hint">↑ ↓ to move, Enter to open, Esc to close</p>
     </form>
   </dialog>
 </body>
